@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uploading CAB Files in CAPE — ACE Support Hub</title>
+  <meta name="description" content="How to prepare, format, and upload CAB files in CAPE — including error code reference and retry procedures." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo"><span>🛃</span> ACE Support Hub</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Guides</a></li>
+      <li><a href="../index.html#chatbot">AI Assistant</a></li>
+      <li><a href="../membership.html">Membership</a></li>
+      <li><a href="../membership.html#expert">Ask an Expert</a></li>
+      <li><a href="../membership.html" class="nav-cta">Get Premium</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / CAB File Upload</div>
+    <h1>Uploading CAB Files in CAPE</h1>
+    <p class="subtitle">How to prepare and upload CAB (Cabinet) files for processing in CAPE — including format requirements, upload steps, and how to interpret error codes.</p>
+    <div class="guide-meta">
+      <span>📁 File Upload</span>
+      <span>⏱ ~20 minutes</span>
+      <span>📅 Updated 2025</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="guide-body">
+
+    <article class="guide-content">
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div>CAB files are compressed archive files used to transmit trade data (such as entry summaries and supporting documents) in bulk to CBP's CAPE system. They are commonly used by high-volume filers and customs brokers using ABI/EDI connections. If you only file a few entries per month, you may be filing via the ACE web portal rather than CAB files.</div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 16px;">CAB File Requirements</h2>
+
+      <p style="margin-bottom:12px;">Before uploading, your CAB file must meet these requirements:</p>
+      <ul style="padding-left:20px;margin-bottom:24px;line-height:2;">
+        <li><strong>File format:</strong> Microsoft Cabinet (.cab) — not ZIP, RAR, or any other archive type</li>
+        <li><strong>Maximum file size:</strong> 10 MB per CAB file</li>
+        <li><strong>Contents:</strong> One or more EDI transaction files in the correct format (ANSI X12 or CATAIR format per CBP specification)</li>
+        <li><strong>File naming:</strong> Follow CBP's naming convention: <code>[FilerCode]_[MMDDYYYY]_[Sequence].cab</code></li>
+        <li><strong>Encoding:</strong> ASCII — do not use Unicode or special characters in data fields</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div>A CAB file that fails naming conventions will be rejected before any data validation occurs. Double-check the file name format before uploading — your filer code must be the exact code registered with CBP.</div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:40px 0 24px;">Step-by-Step: Uploading a CAB File</h2>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Prepare Your EDI Transaction Files</h3>
+            <p>Generate your EDI transaction files from your trade management software (e.g., entry summaries in ANSI X12 format). Validate the data in your software before packaging — fix any known issues before creating the CAB file.</p>
+            <div class="callout tip">
+              <span class="callout-icon">💡</span>
+              <div>Most trade management software has a built-in validation step. Run it every time — catching errors before submission is significantly faster than waiting for CAPE rejection responses.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Create the CAB Archive</h3>
+            <p>Package your EDI file(s) into a CAB archive. On Windows, you can use the built-in <strong>makecab</strong> tool from Command Prompt:</p>
+            <pre style="background:#f1f5f9;padding:12px;border-radius:8px;font-size:13px;overflow-x:auto;">makecab inputfile.edi output.cab</pre>
+            <p style="margin-top:10px;">Most ABI software packages this step automatically. If your software creates the CAB file for you, skip to Step 3.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Log Into ACE and Navigate to CAPE Upload</h3>
+            <p>Log into <strong>ace.cbp.gov</strong> and navigate to <strong>Entry &gt; CAPE &gt; File Upload</strong> (or your ABI software's transmission module if you're using an automated connection). If uploading via ACE web portal, you'll see a file picker.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Select and Upload the CAB File</h3>
+            <p>Click <strong>Browse</strong> or <strong>Choose File</strong>, navigate to your CAB file, and click <strong>Upload</strong>. ACE will confirm receipt with a <strong>transmission ID</strong> — note this number immediately. Processing typically begins within minutes but can take up to 30 minutes during peak hours.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Check the Response</h3>
+            <p>CAPE processes the CAB and returns a response file. Navigate to <strong>CAPE &gt; Response Messages</strong> (or check your EDI mailbox if using ABI) and look up your transmission ID. The response will show:</p>
+            <ul>
+              <li><strong>997 Functional Acknowledgment</strong> — Confirms CAPE received the EDI transaction (does not mean it was accepted)</li>
+              <li><strong>824 Application Advice</strong> — Actual acceptance or rejection with specific error codes</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Address Any Errors and Resubmit</h3>
+            <p>If the 824 response contains rejections, correct the specific entries listed (see error code table below), rebuild your CAB file with the corrected data, and resubmit. Use the same entry number for corrected entries if one was assigned, or submit as new if the entry was fully rejected before assignment.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:40px 0 16px;">CAB Upload Error Codes</h2>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Error Code</th><th>Description</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="error-code">CAB-001</span></td>
+            <td>Invalid file format — not a valid .cab archive</td>
+            <td>Rebuild the CAB file using makecab or your ABI software's export function. Do not rename a ZIP file to .cab.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-002</span></td>
+            <td>File size exceeds 10 MB limit</td>
+            <td>Split your entries across multiple CAB files, each under 10 MB. Submit each file separately.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-003</span></td>
+            <td>Invalid filer code in file name</td>
+            <td>Confirm your registered CBP filer code and correct the file name before re-uploading.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-010</span></td>
+            <td>EDI transaction set not recognized</td>
+            <td>Ensure your transaction set is in ANSI X12 format per current CATAIR specifications. An outdated version of your ABI software may generate deprecated transaction sets.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-011</span></td>
+            <td>Segment terminator or delimiter error</td>
+            <td>Check your EDI file for correct segment terminators (typically ~ for X12). A common cause is special characters being introduced during file editing in a text editor.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-020</span></td>
+            <td>Duplicate transmission — file already received</td>
+            <td>This CAB file (or one with the same transmission ID) was already processed. Check your response history before resubmitting — you may have already received an acceptance.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">CAB-099</span></td>
+            <td>System error — CAPE processing failure</td>
+            <td>This is a CBP system-side error, not a data error. Wait 30 minutes and resubmit. If it persists, contact the ACE Help Desk at 1-800-927-8729 with your transmission ID.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div>If you're seeing <span class="error-code">CAB-099</span> errors repeatedly, check the <a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP website</a> for any posted CAPE system outage notices before spending time troubleshooting your files.</div>
+      </div>
+
+    </article>
+
+    <aside class="guide-sidebar">
+      <div class="sidebar-widget">
+        <h4>On This Page</h4>
+        <ul>
+          <li><a href="#">CAB File Requirements</a></li>
+          <li><a href="#">Upload Steps</a></li>
+          <li><a href="#">Reading the Response</a></li>
+          <li><a href="#">Error Code Reference</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Related Guides</h4>
+        <ul>
+          <li><a href="cape-issues.html">→ CAPE Issues & Fixes</a></li>
+          <li><a href="generate-reports.html">→ Generating Reports</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget cta">
+        <h4>Still Stuck?</h4>
+        <p>Paste your error code into the AI assistant for a specific fix, or book a call with an ACE specialist.</p>
+        <a href="../index.html#chatbot" class="btn btn-outline" style="width:100%;justify-content:center;color:#fff;border-color:rgba(255,255,255,0.4);">Ask AI Assistant</a>
+        <a href="../membership.html#expert" class="btn btn-gold mt-8" style="width:100%;justify-content:center;">Book Expert Call</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛃 ACE Support Hub</h3>
+        <p>Independent guides and AI support for CBP ACE portal users. Not affiliated with or endorsed by U.S. Customs and Border Protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="create-account.html">Create Account</a></li>
+          <li><a href="sub-account.html">Sub-Accounts</a></li>
+          <li><a href="ach-refund.html">ACH Refunds</a></li>
+          <li><a href="generate-reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Guides</h4>
+        <ul>
+          <li><a href="cape-issues.html">CAPE Issues</a></li>
+          <li><a href="cab-file-upload.html">CAB Uploads</a></li>
+          <li><a href="login-issues.html">Login Help</a></li>
+          <li><a href="account-visibility.html">Visibility Fixes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="../index.html#chatbot">AI Assistant</a></li>
+          <li><a href="../membership.html">Membership</a></li>
+          <li><a href="../membership.html#expert">Expert Calls</a></li>
+          <li><a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ACE Support Hub. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Not an official CBP website. ACE Help Desk: 1-800-927-8729.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

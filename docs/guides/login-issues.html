@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Issues & Troubleshooting — ACE Support Hub</title>
+  <meta name="description" content="How to fix ACE portal login problems — Login.gov errors, two-factor authentication issues, locked accounts, and browser compatibility." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo"><span>🛃</span> ACE Support Hub</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Guides</a></li>
+      <li><a href="../index.html#chatbot">AI Assistant</a></li>
+      <li><a href="../membership.html">Membership</a></li>
+      <li><a href="../membership.html#expert">Ask an Expert</a></li>
+      <li><a href="../membership.html" class="nav-cta">Get Premium</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Login Issues</div>
+    <h1>Login Issues &amp; Troubleshooting</h1>
+    <p class="subtitle">A complete troubleshooting checklist for ACE login problems — Login.gov errors, two-factor authentication, locked accounts, and browser fixes.</p>
+    <div class="guide-meta">
+      <span>🔑 Login & Access</span>
+      <span>⏱ ~10 minutes</span>
+      <span>📅 Updated 2025</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="guide-body">
+
+    <article class="guide-content">
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div>ACE migrated from <strong>e-Authentication</strong> to <strong>Login.gov</strong> as its identity provider. If you're still trying to log in with old e-Auth credentials, that method no longer works. You must use Login.gov to access ACE.</div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 16px;">Quick Checklist — Try These First</h2>
+
+      <ul style="padding-left:20px;line-height:2.2;margin-bottom:32px;">
+        <li>✅ Are you using <strong>ace.cbp.gov</strong> (not a bookmarked old URL)?</li>
+        <li>✅ Are you using <strong>Chrome, Edge, or Firefox</strong>? (Internet Explorer is not supported)</li>
+        <li>✅ Is your browser <strong>up to date</strong>?</li>
+        <li>✅ Have you <strong>cleared your browser cache</strong> today?</li>
+        <li>✅ Is your Login.gov account using the <strong>same email</strong> registered in ACE?</li>
+        <li>✅ Is your <strong>phone available</strong> for two-factor authentication?</li>
+        <li>✅ Is your Login.gov account <strong>not locked</strong> (check login.gov directly)?</li>
+      </ul>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 24px;">Issue-by-Issue Fixes</h2>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">Problem: "Invalid credentials" or login loop</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Confirm you're logging in through Login.gov</h3>
+            <p>On ace.cbp.gov, click <strong>Sign In</strong>. You should be redirected to <strong>login.gov</strong> — if you see an e-Authentication screen instead, clear your cache and try again with a fresh browser window.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Reset your Login.gov password</h3>
+            <p>Go to <strong>login.gov</strong> directly and click <strong>Forgot your password?</strong> Enter the email address linked to ACE and follow the reset instructions. After resetting, return to ace.cbp.gov and sign in fresh.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Clear browser cache and cookies</h3>
+            <p>Press <strong>Ctrl+Shift+Delete</strong> (Windows) or <strong>Cmd+Shift+Delete</strong> (Mac) and clear cookies and cached files for the last 7 days. Then close all browser windows completely and reopen ace.cbp.gov.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">Problem: Two-Factor Authentication (2FA) code not working</h3>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Symptom</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Authenticator app code rejected</td>
+            <td>Your phone's clock may be out of sync. Enable automatic time on your phone (Settings &gt; General &gt; Date &amp; Time &gt; Set Automatically). The code refreshes every 30 seconds — try entering a fresh code right after it changes.</td>
+          </tr>
+          <tr>
+            <td>SMS code not arriving</td>
+            <td>Check signal strength. Verify the phone number on file at login.gov is correct. Try requesting a new code (wait 60 seconds first). As a backup, use your Login.gov backup codes if you saved them during setup.</td>
+          </tr>
+          <tr>
+            <td>Lost access to your phone</td>
+            <td>Use a Login.gov backup code (if saved). If you don't have backup codes, call Login.gov support — ACE Help Desk cannot reset Login.gov MFA directly.</td>
+          </tr>
+          <tr>
+            <td>2FA required but you never set it up</td>
+            <td>Go to login.gov and set up 2FA under Account Settings. You must complete 2FA setup before you can access ACE.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">Problem: "Account locked" or "Too many failed attempts"</h3>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div>Login.gov locks your account after <strong>10 consecutive failed login attempts</strong>. The lock resets after <strong>1 hour</strong> automatically. Do not keep trying — each attempt resets the timer.</div>
+      </div>
+
+      <p style="margin:16px 0;">To unlock immediately:</p>
+      <ul style="padding-left:20px;line-height:2;margin-bottom:24px;">
+        <li>Go to <strong>login.gov</strong> and click <strong>Forgot your password?</strong></li>
+        <li>Complete the password reset process — this also unlocks the account</li>
+        <li>Return to ace.cbp.gov and sign in with your new password</li>
+      </ul>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">Problem: Logged into Login.gov but ACE shows "Access Denied" or blank screen</h3>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Cause</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Login.gov account not linked to your ACE account</td>
+            <td>Your ACE account may still be linked to an old e-Authentication email. Call the ACE Help Desk (1-800-927-8729) to have your account re-linked to your Login.gov email address.</td>
+          </tr>
+          <tr>
+            <td>ACE account deactivated due to inactivity</td>
+            <td>ACE accounts inactive for 90+ days may be deactivated. Call the ACE Help Desk to reactivate. Have your IOR or broker license number ready.</td>
+          </tr>
+          <tr>
+            <td>Using wrong Login.gov account</td>
+            <td>Check that the Login.gov email you're using matches the email on your ACE registration. If you have multiple Login.gov accounts, make sure you're signed into the correct one.</td>
+          </tr>
+          <tr>
+            <td>Corporate network or VPN blocking ACE</td>
+            <td>Try accessing ace.cbp.gov on a personal device with a home network or mobile data. If it works there, ask your IT team to whitelist ace.cbp.gov and login.gov.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">Problem: Migrating from e-Authentication to Login.gov</h3>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Create a Login.gov account</h3>
+            <p>Go to <strong>login.gov</strong> and create a new account using the <strong>same email address</strong> as your ACE/e-Authentication account. If you use a different email, your ACE account will not link correctly.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Complete identity verification</h3>
+            <p>Login.gov requires identity proofing for ACE access. Follow the on-screen instructions to verify your identity with a government-issued ID.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Return to ACE and sign in</h3>
+            <p>Go to ace.cbp.gov and click Sign In. Login.gov will ask you to authorize the connection to ACE — click <strong>Agree and Continue</strong>. Your existing ACE account data should now be accessible.</p>
+            <div class="callout tip">
+              <span class="callout-icon">💡</span>
+              <div>If your data isn't visible after linking, call the ACE Help Desk at 1-800-927-8729. They can manually link your e-Authentication history to your new Login.gov account.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">📞</span>
+        <div><strong>Login.gov Help:</strong> 844-875-6446 (Mon–Fri 8am–8pm ET) — for Login.gov account issues<br><strong>ACE Help Desk:</strong> 1-800-927-8729 (Mon–Fri 8am–8pm ET) — for ACE-specific account and access issues</div>
+      </div>
+
+    </article>
+
+    <aside class="guide-sidebar">
+      <div class="sidebar-widget">
+        <h4>On This Page</h4>
+        <ul>
+          <li><a href="#">Quick Checklist</a></li>
+          <li><a href="#">Invalid Credentials</a></li>
+          <li><a href="#">2FA Issues</a></li>
+          <li><a href="#">Account Locked</a></li>
+          <li><a href="#">Access Denied / Blank Screen</a></li>
+          <li><a href="#">e-Auth Migration</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Related Guides</h4>
+        <ul>
+          <li><a href="create-account.html">→ Creating an ACE Account</a></li>
+          <li><a href="account-visibility.html">→ Account Info Not Displaying</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget cta">
+        <h4>Still Stuck?</h4>
+        <p>Describe your exact error to the AI assistant, or book a call with an ACE specialist.</p>
+        <a href="../index.html#chatbot" class="btn btn-outline" style="width:100%;justify-content:center;color:#fff;border-color:rgba(255,255,255,0.4);">Ask AI Assistant</a>
+        <a href="../membership.html#expert" class="btn btn-gold mt-8" style="width:100%;justify-content:center;">Book Expert Call</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛃 ACE Support Hub</h3>
+        <p>Independent guides and AI support for CBP ACE portal users. Not affiliated with or endorsed by U.S. Customs and Border Protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="create-account.html">Create Account</a></li>
+          <li><a href="sub-account.html">Sub-Accounts</a></li>
+          <li><a href="ach-refund.html">ACH Refunds</a></li>
+          <li><a href="generate-reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Guides</h4>
+        <ul>
+          <li><a href="cape-issues.html">CAPE Issues</a></li>
+          <li><a href="cab-file-upload.html">CAB Uploads</a></li>
+          <li><a href="login-issues.html">Login Help</a></li>
+          <li><a href="account-visibility.html">Visibility Fixes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="../index.html#chatbot">AI Assistant</a></li>
+          <li><a href="../membership.html">Membership</a></li>
+          <li><a href="../membership.html#expert">Expert Calls</a></li>
+          <li><a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ACE Support Hub. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Not an official CBP website. ACE Help Desk: 1-800-927-8729.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAPE Issues & Error Fixes — ACE Support Hub</title>
+  <meta name="description" content="How to diagnose and fix common CAPE errors in the ACE portal — validation failures, rejected submissions, and system error messages explained." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo"><span>🛃</span> ACE Support Hub</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Guides</a></li>
+      <li><a href="../index.html#chatbot">AI Assistant</a></li>
+      <li><a href="../membership.html">Membership</a></li>
+      <li><a href="../membership.html#expert">Ask an Expert</a></li>
+      <li><a href="../membership.html" class="nav-cta">Get Premium</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / CAPE Issues</div>
+    <h1>CAPE Issues &amp; Error Fixes</h1>
+    <p class="subtitle">How to identify, understand, and resolve the most common CAPE errors — including validation failures, rejected submissions, and what each error code means.</p>
+    <div class="guide-meta">
+      <span>⚠️ Troubleshooting</span>
+      <span>⏱ ~15 minutes</span>
+      <span>📅 Updated 2025</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="guide-body">
+
+    <article class="guide-content">
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div>CAPE (CBP and Trade Automated Interface Requirements processing environment) is the system that processes entry filings submitted through ACE. Errors here mean CBP received your transmission but found a problem with the data or format. This is different from a <em>connection</em> error where the transmission never arrived.</div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 16px;">Where to Find CAPE Errors in ACE</h2>
+      <p style="margin-bottom:16px;">CAPE responses appear in two places:</p>
+      <ul style="padding-left:20px;margin-bottom:24px;line-height:2;">
+        <li><strong>ACE Portal &gt; Entry &gt; Response Messages</strong> — For web-based entry users</li>
+        <li><strong>EDI Mailbox / Response file</strong> — For filers transmitting via EDI (ABI connection). Check your response file (*.997 or *.824) for the error transaction set.</li>
+        <li><strong>Email notification</strong> — If you have ACE notifications set up, error responses may be emailed to the address on file</li>
+      </ul>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 24px;">Common CAPE Error Categories</h2>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">1. Validation Errors (Entry Data)</h3>
+      <p style="margin-bottom:12px;">These occur when required fields are missing, formatted incorrectly, or contain invalid values.</p>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Error Code</th><th>Description</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="error-code">100</span></td>
+            <td>Missing required field</td>
+            <td>Identify the field listed in the error message and populate it. Common missing fields: country of origin, HTS number, manufacturer ID.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">101</span></td>
+            <td>Invalid HTS number</td>
+            <td>Verify the 10-digit HTS code is current and valid at usitc.gov/tata/hts. Codes change annually — an expired code will fail.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">104</span></td>
+            <td>Invalid country code</td>
+            <td>Use the 2-letter ISO country code (e.g., CN for China, MX for Mexico). "China" or "PRC" will not validate.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">110</span></td>
+            <td>Value/quantity mismatch</td>
+            <td>Check that the declared value and quantity are consistent with the unit of measure for the HTS code.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">120</span></td>
+            <td>Invalid manufacturer ID (MID)</td>
+            <td>The MID must follow CBP's format: country code + first 3 letters of city + first 3 letters of manufacturer name + address number. Reformat and resubmit.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">2. Bond / Financial Errors</h3>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Error Code</th><th>Description</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="error-code">200</span></td>
+            <td>No valid bond on file</td>
+            <td>Ensure your continuous bond is active and sufficient. Contact your surety to confirm. Bond takes 1–2 business days to appear in CBP's system after filing.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">201</span></td>
+            <td>Bond amount insufficient</td>
+            <td>Your continuous bond may be inadequate for your import volume. Contact your surety to increase the bond amount. Consider a single-entry bond as a short-term fix.</td>
+          </tr>
+          <tr>
+            <td><span class="error-code">205</span></td>
+            <td>Importer bond number not found</td>
+            <td>Verify the IOR number used in the entry matches the IOR number on the bond. A one-digit transposition is a common cause.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin:28px 0 12px;">3. PGA / Partner Government Agency Errors</h3>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Error</th><th>Agency</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FDA prior notice required</td>
+            <td>FDA</td>
+            <td>Submit FDA prior notice through the FDA Prior Notice System Interface (PNSI) before the entry. Include the PN confirmation number in the ACE entry.</td>
+          </tr>
+          <tr>
+            <td>APHIS permit required</td>
+            <td>USDA/APHIS</td>
+            <td>Obtain the required import permit from USDA APHIS and include the permit number in the entry. Some permits require pre-approval weeks in advance.</td>
+          </tr>
+          <tr>
+            <td>EPA TSCA certification missing</td>
+            <td>EPA</td>
+            <td>Include the required TSCA certification statement (positive or negative) for chemical imports covered under TSCA.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:40px 0 16px;">Step-by-Step: Resolving a CAPE Error</h2>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Read the Full Error Message</h3>
+            <p>Don't just note the error code — read the complete message text. CAPE error messages usually specify the exact field, line item, or transaction that failed. Screenshot or copy the full text before taking any action.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Identify Whether the Error Is Fatal or Warning</h3>
+            <p>CAPE responses include a severity level:</p>
+            <ul>
+              <li><strong>Fatal (F)</strong> — Entry was rejected. You must correct and resubmit.</li>
+              <li><strong>Warning (W)</strong> — Entry was accepted but CBP flagged a data issue. Review and correct if needed.</li>
+              <li><strong>Informational (I)</strong> — Entry accepted, no action required.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Correct the Data in Your Filing System</h3>
+            <p>Fix the issue in your entry filing system (ACE web portal, ABI software, or trade management system). Do not resubmit the original transmission — fix it first, then resubmit.</p>
+            <div class="callout warn">
+              <span class="callout-icon">⚠️</span>
+              <div>Resubmitting an unchanged entry will result in the same rejection. Always confirm the specific field is corrected before resubmitting.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Resubmit the Entry</h3>
+            <p>Resubmit through your normal channel. If the original entry was assigned an entry number before the rejection, use that same entry number in your corrected submission. If no entry number was assigned (full rejection before assignment), submit as a new entry.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Escalate If the Error Persists</h3>
+            <p>If you've corrected the data and the same error keeps occurring, it may be a system-side issue. Contact the ACE Help Desk at <strong>1-800-927-8729</strong> and provide:</p>
+            <ul>
+              <li>The full error message and code</li>
+              <li>The entry number (if assigned)</li>
+              <li>Your IOR number and filer code</li>
+              <li>The exact data you're trying to submit</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout tip">
+        <span class="callout-icon">💡</span>
+        <div>Keep a log of CAPE errors and their resolutions. Many filers see the same error types repeatedly with specific commodities or trade lanes. A personal error log saves significant time on future filings.</div>
+      </div>
+
+    </article>
+
+    <aside class="guide-sidebar">
+      <div class="sidebar-widget">
+        <h4>On This Page</h4>
+        <ul>
+          <li><a href="#">Finding CAPE Errors</a></li>
+          <li><a href="#">Validation Errors</a></li>
+          <li><a href="#">Bond / Financial Errors</a></li>
+          <li><a href="#">PGA Errors</a></li>
+          <li><a href="#">Step-by-Step Resolution</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Related Guides</h4>
+        <ul>
+          <li><a href="cab-file-upload.html">→ CAB File Uploads</a></li>
+          <li><a href="generate-reports.html">→ Generating Reports</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget cta">
+        <h4>Still Stuck?</h4>
+        <p>Ask the AI assistant your specific error code, or book a 30-min call with an ACE specialist.</p>
+        <a href="../index.html#chatbot" class="btn btn-outline" style="width:100%;justify-content:center;color:#fff;border-color:rgba(255,255,255,0.4);">Ask AI Assistant</a>
+        <a href="../membership.html#expert" class="btn btn-gold mt-8" style="width:100%;justify-content:center;">Book Expert Call</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛃 ACE Support Hub</h3>
+        <p>Independent guides and AI support for CBP ACE portal users. Not affiliated with or endorsed by U.S. Customs and Border Protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="create-account.html">Create Account</a></li>
+          <li><a href="sub-account.html">Sub-Accounts</a></li>
+          <li><a href="ach-refund.html">ACH Refunds</a></li>
+          <li><a href="generate-reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Guides</h4>
+        <ul>
+          <li><a href="cape-issues.html">CAPE Issues</a></li>
+          <li><a href="cab-file-upload.html">CAB Uploads</a></li>
+          <li><a href="login-issues.html">Login Help</a></li>
+          <li><a href="account-visibility.html">Visibility Fixes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="../index.html#chatbot">AI Assistant</a></li>
+          <li><a href="../membership.html">Membership</a></li>
+          <li><a href="../membership.html#expert">Expert Calls</a></li>
+          <li><a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ACE Support Hub. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Not an official CBP website. ACE Help Desk: 1-800-927-8729.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

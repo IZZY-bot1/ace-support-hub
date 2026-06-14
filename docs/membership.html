@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership &amp; Pricing — ACE Support Hub</title>
+  <meta name="description" content="ACE Support Hub membership plans — free guides, premium AI access, downloadable checklists, and expert consultations with an ACE portal specialist." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+    .faq-item h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; cursor: pointer; }
+    .faq-item p  { font-size: 15px; color: var(--muted); line-height: 1.7; }
+    .compare-table { width: 100%; border-collapse: collapse; margin: 40px 0; font-size: 14px; }
+    .compare-table th { background: var(--navy); color: var(--white); padding: 12px 16px; text-align: left; }
+    .compare-table th:not(:first-child) { text-align: center; }
+    .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .compare-table td:not(:first-child) { text-align: center; }
+    .compare-table tr:nth-child(even) td { background: var(--bg); }
+    .compare-table .check { color: var(--green); font-size: 18px; }
+    .compare-table .cross { color: var(--border); font-size: 18px; }
+    .highlight-col { background: #eef2ff; }
+    .expert-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 32px; }
+    .expert-option {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    .expert-option.featured { border-color: var(--navy); }
+    .expert-price { font-size: 32px; font-weight: 800; color: var(--navy); margin: 8px 0; }
+    .expert-option h3 { font-size: 16px; font-weight: 700; }
+    .expert-option p  { font-size: 14px; color: var(--muted); margin: 8px 0 16px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><span>🛃</span> ACE Support Hub</a>
+    <ul class="nav-links">
+      <li><a href="guides/index.html">Guides</a></li>
+      <li><a href="index.html#chatbot">AI Assistant</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="#expert">Ask an Expert</a></li>
+      <li><a href="#pricing" class="nav-cta">Get Premium</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Membership Hero ── -->
+<section class="membership-hero">
+  <div class="container">
+    <div class="hero-badge" style="margin:0 auto 24px;">💼 Simple, Honest Pricing</div>
+    <h1>Get the ACE Help You Actually Need</h1>
+    <p>Start free. Upgrade for unlimited AI access, premium checklists, and expert consultations.</p>
+  </div>
+</section>
+
+<!-- ── Pricing Cards ── -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-name">Free</div>
+        <div class="pricing-price"><sup>$</sup>0<sub>/mo</sub></div>
+        <div class="pricing-desc">Great for occasional ACE questions</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> All 8 step-by-step guides</li>
+          <li><span class="check">✓</span> AI assistant (10 questions/day)</li>
+          <li><span class="check">✓</span> ACE error code lookups</li>
+          <li><span class="check">✓</span> ACE Help Desk referrals</li>
+          <li class="dim"><span class="check">✗</span> Downloadable PDF checklists</li>
+          <li class="dim"><span class="check">✗</span> Priority AI responses</li>
+          <li class="dim"><span class="check">✗</span> Expert consultations</li>
+          <li class="dim"><span class="check">✗</span> Team accounts</li>
+        </ul>
+        <a href="index.html#chatbot" class="btn btn-outline" style="width:100%;justify-content:center;">Start for Free</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-name">Standard</div>
+        <div class="pricing-price"><sup>$</sup>9<sub>/mo</sub></div>
+        <div class="pricing-desc">For active brokers and importers</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Everything in Free</li>
+          <li><span class="check">✓</span> <strong>Unlimited</strong> AI assistant questions</li>
+          <li><span class="check">✓</span> Priority AI response time</li>
+          <li><span class="check">✓</span> 8 downloadable PDF checklists</li>
+          <li><span class="check">✓</span> New guides as published</li>
+          <li><span class="check">✓</span> Email support (48-hr response)</li>
+          <li class="dim"><span class="check">✗</span> Expert consultations</li>
+          <li class="dim"><span class="check">✗</span> Team accounts</li>
+        </ul>
+        <a href="#" class="btn btn-gold" style="width:100%;justify-content:center;" onclick="alert('Stripe checkout coming soon! Email us to get early access.')">Start for $9/mo</a>
+        <p style="font-size:12px;text-align:center;margin-top:10px;color:rgba(255,255,255,0.6);">Cancel anytime. No contracts.</p>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price"><sup>$</sup>19<sub>/mo</sub></div>
+        <div class="pricing-desc">For teams and compliance professionals</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Everything in Standard</li>
+          <li><span class="check">✓</span> 1 expert consultation/month ($75 value)</li>
+          <li><span class="check">✓</span> Additional calls at $50 (vs $75)</li>
+          <li><span class="check">✓</span> Team account (up to 5 users)</li>
+          <li><span class="check">✓</span> Priority email support (24-hr)</li>
+          <li><span class="check">✓</span> Early access to new content</li>
+          <li><span class="check">✓</span> Monthly ACE news digest</li>
+          <li><span class="check">✓</span> Quarterly compliance checklist</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('Stripe checkout coming soon! Email us to get early access.')">Start for $19/mo</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparison Table ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2>Full Plan Comparison</h2>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Free</th>
+          <th class="highlight-col">Standard $9/mo</th>
+          <th>Pro $19/mo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>All 8 ACE guides</td>
+          <td><span class="check">✓</span></td>
+          <td class="highlight-col"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>AI assistant</td>
+          <td>10/day</td>
+          <td class="highlight-col">Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Priority AI responses</td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight-col"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Downloadable PDF checklists</td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight-col"><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Email support</td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight-col">48-hr response</td>
+          <td>24-hr response</td>
+        </tr>
+        <tr>
+          <td>Expert consultation</td>
+          <td>$75/call</td>
+          <td class="highlight-col">$75/call</td>
+          <td>1 free/mo + $50 add'l</td>
+        </tr>
+        <tr>
+          <td>Team accounts</td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight-col"><span class="cross">✗</span></td>
+          <td>Up to 5 users</td>
+        </tr>
+        <tr>
+          <td>New guides</td>
+          <td>Delayed</td>
+          <td class="highlight-col">Immediate</td>
+          <td>Early access</td>
+        </tr>
+        <tr>
+          <td>Monthly ACE news digest</td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight-col"><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── Expert Consultations ── -->
+<section class="section" id="expert">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Expert Consultations</span>
+      <h2>Talk to an ACE Specialist</h2>
+      <p>When guides and AI aren't enough — book a direct call with someone who works in ACE every day.</p>
+    </div>
+    <div class="expert-options">
+
+      <div class="expert-option">
+        <h3>Quick Consult</h3>
+        <div class="expert-price">$50</div>
+        <p>15-minute call focused on a single issue — a specific error code, one process walkthrough, or a quick answer you can't find documented anywhere.</p>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="alert('Calendly booking coming soon!')">Book 15-Min Call</a>
+      </div>
+
+      <div class="expert-option featured">
+        <h3>Standard Consultation</h3>
+        <div class="expert-price">$75</div>
+        <p>30-minute deep-dive session. Walk through a complex process, troubleshoot a persistent issue, or get a personalized walkthrough of ACE features relevant to your trade lane.</p>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="alert('Calendly booking coming soon!')">Book 30-Min Call</a>
+      </div>
+
+      <div class="expert-option">
+        <h3>Team Training</h3>
+        <div class="expert-price">$200</div>
+        <p>60-minute live training session for your team (up to 10 people via video call). Cover ACE fundamentals, walk through your specific workflows, and answer team questions in real time.</p>
+        <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;" onclick="alert('Calendly booking coming soon!')">Book Team Session</a>
+      </div>
+
+    </div>
+
+    <div class="callout tip mt-40" style="max-width:680px;margin-left:auto;margin-right:auto;">
+      <span class="callout-icon">💡</span>
+      <div><strong>Pro members</strong> get 1 free 30-min consultation per month and pay only $50 for additional calls — that's $25 off the standard rate. If you need regular ACE support, Pro pays for itself with just one call per month.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+
+      <div class="faq-item">
+        <h3>Is this an official CBP or government website?</h3>
+        <p>No. ACE Support Hub is an independent resource. We are not affiliated with, endorsed by, or contracted by U.S. Customs and Border Protection. For official ACE documentation, visit cbp.gov. For official ACE support, call 1-800-927-8729.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What if the AI assistant gives me wrong information?</h3>
+        <p>The AI is trained on publicly available ACE documentation and common support scenarios. It's accurate for the majority of standard questions, but ACE is complex and policies change. Always verify critical compliance decisions with the ACE Help Desk or a licensed customs broker before acting.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I cancel my membership anytime?</h3>
+        <p>Yes — no contracts, no cancellation fees. Cancel anytime from your account settings. Your access continues through the end of your current billing period.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What's the difference between AI help and an expert consultation?</h3>
+        <p>The AI is great for standard questions that have documented answers — how to navigate a menu, what an error code means, or the steps for a common process. Expert consultations are for complex, account-specific situations where you need a real person to walk through your specific scenario, investigate unusual errors, or provide guidance that requires judgment beyond what documentation can offer.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do you have access to my ACE account or CBP data?</h3>
+        <p>No. We have no access to CBP systems, your ACE account, or any government data. Expert consultations are advisory only — we guide you through what to do in your account, but you perform all actions yourself.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What are the downloadable PDF checklists?</h3>
+        <p>Each of the 8 guides comes with a condensed, printable PDF checklist — the key steps and things to verify for that process, formatted for quick reference during an actual ACE session. Standard and Pro members can download all 8.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Final CTA ── -->
+<section class="section" style="background:linear-gradient(135deg,var(--navy) 0%,#00509e 100%);color:#fff;">
+  <div class="container text-center">
+    <h2 style="font-size:clamp(24px,3vw,38px);font-weight:800;margin-bottom:16px;">Ready to stop waiting on hold?</h2>
+    <p style="font-size:18px;opacity:0.85;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;">Start free — no credit card required. Upgrade anytime when you need more.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="index.html#chatbot" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.5);">Try It Free</a>
+      <a href="#pricing" class="btn btn-gold btn-lg">Get Standard — $9/mo</a>
+    </div>
+    <p style="margin-top:20px;font-size:12px;opacity:0.55;">⚠️ Not an official CBP resource. ACE Help Desk: 1-800-927-8729</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛃 ACE Support Hub</h3>
+        <p>Independent guides and AI support for CBP ACE portal users. Not affiliated with or endorsed by U.S. Customs and Border Protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guides/create-account.html">Create Account</a></li>
+          <li><a href="guides/sub-account.html">Sub-Accounts</a></li>
+          <li><a href="guides/ach-refund.html">ACH Refunds</a></li>
+          <li><a href="guides/generate-reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Guides</h4>
+        <ul>
+          <li><a href="guides/cape-issues.html">CAPE Issues</a></li>
+          <li><a href="guides/cab-file-upload.html">CAB Uploads</a></li>
+          <li><a href="guides/login-issues.html">Login Help</a></li>
+          <li><a href="guides/account-visibility.html">Visibility Fixes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="index.html#chatbot">AI Assistant</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="#expert">Expert Calls</a></li>
+          <li><a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ACE Support Hub. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Not an official CBP website. ACE Help Desk: 1-800-927-8729.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

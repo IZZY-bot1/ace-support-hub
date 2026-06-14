@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generating ACE Reports — ACE Support Hub</title>
+  <meta name="description" content="How to generate entry summary, cargo release, ITRAC, and other ACE reports — set filters, run reports, and export data." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="nav-logo"><span>🛃</span> ACE Support Hub</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Guides</a></li>
+      <li><a href="../index.html#chatbot">AI Assistant</a></li>
+      <li><a href="../membership.html">Membership</a></li>
+      <li><a href="../membership.html#expert">Ask an Expert</a></li>
+      <li><a href="../membership.html" class="nav-cta">Get Premium</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Guides</a> / Generating Reports</div>
+    <h1>Generating ACE Reports</h1>
+    <p class="subtitle">How to run entry summary, cargo release, ITRAC, and other ACE reports — set date filters, choose output formats, and export your data.</p>
+    <div class="guide-meta">
+      <span>📊 Reports</span>
+      <span>⏱ ~10 minutes</span>
+      <span>📅 Updated 2025</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="guide-body">
+
+    <article class="guide-content">
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <div>ACE reports require the <strong>Report Viewer</strong> role or higher. If you can log into ACE but don't see the Reports section, your account role may not include reporting access. Ask your Account Owner to update your permissions.</div>
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:32px 0 16px;">Available Report Types</h2>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Report Name</th><th>What It Shows</th><th>Common Use</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Entry Summary</strong></td>
+            <td>All entry summaries filed under your IOR number, including duty amounts and liquidation status</td>
+            <td>Auditing, duty reconciliation</td>
+          </tr>
+          <tr>
+            <td><strong>Cargo Release</strong></td>
+            <td>Release status of shipments at the border — includes hold, released, and exam notices</td>
+            <td>Tracking inbound shipments</td>
+          </tr>
+          <tr>
+            <td><strong>ITRAC (Importer Trade Activity)</strong></td>
+            <td>Comprehensive import activity by HTS code, country of origin, value, and duty paid</td>
+            <td>Trade compliance reviews, annual audits</td>
+          </tr>
+          <tr>
+            <td><strong>Statement</strong></td>
+            <td>Daily or periodic payment statements showing what was paid and when</td>
+            <td>Financial reconciliation</td>
+          </tr>
+          <tr>
+            <td><strong>Drawback</strong></td>
+            <td>Refund claims and drawback activity linked to your account</td>
+            <td>Duty drawback management</td>
+          </tr>
+          <tr>
+            <td><strong>Bond Activity</strong></td>
+            <td>Usage and status of continuous bonds on file</td>
+            <td>Bond adequacy monitoring</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:40px 0 24px;">Step-by-Step: Running a Report</h2>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Navigate to the Reports Section</h3>
+            <p>Log into <strong>ace.cbp.gov</strong> and from the top navigation click <strong>Reports</strong>. If you don't see the Reports menu item, you don't have the Report Viewer role — contact your Account Owner.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Select a Report Catalog</h3>
+            <p>ACE organizes reports into catalogs. Click on the catalog that contains the report you need (e.g., <strong>Trade</strong> for ITRAC, <strong>Revenue</strong> for payment statements). Then select your specific report from the list.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Set Your Date Range and Filters</h3>
+            <p>Most reports require at minimum a <strong>start date</strong> and <strong>end date</strong>. Additional filter options vary by report but commonly include:</p>
+            <ul>
+              <li><strong>IOR Number</strong> — Importer of Record; filter to a specific importer if you manage multiple</li>
+              <li><strong>Entry Type</strong> — Type 01 (consumption), Type 03 (TIB), etc.</li>
+              <li><strong>Port of Entry</strong> — Filter by specific CBP port code</li>
+              <li><strong>HTS Code</strong> — Filter ITRAC by specific tariff classifications</li>
+              <li><strong>Entry Status</strong> — Liquidated, unliquidated, suspended, etc.</li>
+            </ul>
+            <div class="callout warn">
+              <span class="callout-icon">⚠️</span>
+              <div>Date ranges over <strong>90 days</strong> may time out or take several minutes to generate. For large date ranges, break your query into quarterly segments and combine the exports.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Choose Your Output Format</h3>
+            <p>ACE offers several output formats:</p>
+            <ul>
+              <li><strong>HTML</strong> — View directly in browser (best for quick lookups)</li>
+              <li><strong>CSV / Excel</strong> — For data analysis, sorting, and pivot tables (most useful for large datasets)</li>
+              <li><strong>PDF</strong> — For printing or archiving</li>
+            </ul>
+            <div class="callout tip">
+              <span class="callout-icon">💡</span>
+              <div>Choose <strong>CSV</strong> if you plan to do any analysis in Excel or Google Sheets. HTML reports can be slow to load for large date ranges and can't be easily filtered or sorted.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Run the Report</h3>
+            <p>Click <strong>Run Report</strong> or <strong>Generate</strong>. For small date ranges, the report appears immediately. For larger queries, ACE may queue the report and send you an <strong>email notification</strong> when it's ready — check your ACE notification preferences to ensure your email is correct.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Download and Save Your Report</h3>
+            <p>Once generated, click <strong>Download</strong> to save your file. ACE report downloads typically expire after <strong>72 hours</strong> — save the file to your computer immediately rather than relying on ACE to store it.</p>
+            <p style="margin-top:10px;">To access previously run reports, go to <strong>Reports &gt; My Reports</strong> or <strong>Report History</strong>.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <h2 style="font-size:22px;font-weight:800;color:var(--navy);margin:40px 0 16px;">Common Report Issues</h2>
+
+      <table class="error-table">
+        <thead>
+          <tr><th>Problem</th><th>Likely Cause</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Report returns no data</td>
+            <td>Date range or filter too narrow, or data is under a different IOR number</td>
+            <td>Widen the date range; confirm the IOR number is correct for your entries</td>
+          </tr>
+          <tr>
+            <td>Report times out</td>
+            <td>Date range is too large</td>
+            <td>Break into quarterly or monthly chunks; run multiple smaller reports</td>
+          </tr>
+          <tr>
+            <td>"No permission to view this report"</td>
+            <td>Your account role doesn't include the specific report catalog</td>
+            <td>Ask Account Owner to add Report Viewer or the specific catalog role to your account</td>
+          </tr>
+          <tr>
+            <td>CSV opens with garbled characters</td>
+            <td>Encoding issue when opening in Excel</td>
+            <td>Open Excel, use Data &gt; From Text/CSV, and select UTF-8 encoding during import</td>
+          </tr>
+          <tr>
+            <td>Report shows entries not belonging to your account</td>
+            <td>You're viewing at the Account Owner level which may include brokered accounts</td>
+            <td>Filter by your specific IOR number in the report parameters</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </article>
+
+    <aside class="guide-sidebar">
+      <div class="sidebar-widget">
+        <h4>On This Page</h4>
+        <ul>
+          <li><a href="#">Available Report Types</a></li>
+          <li><a href="#">Navigate to Reports</a></li>
+          <li><a href="#">Set Filters</a></li>
+          <li><a href="#">Output Formats</a></li>
+          <li><a href="#">Common Issues</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h4>Related Guides</h4>
+        <ul>
+          <li><a href="ach-refund.html">→ Submitting an ACH Refund</a></li>
+          <li><a href="account-visibility.html">→ Account Info Not Displaying</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget cta">
+        <h4>Still Stuck?</h4>
+        <p>Ask the AI assistant your specific question, or book a 30-min call with an ACE specialist.</p>
+        <a href="../index.html#chatbot" class="btn btn-outline" style="width:100%;justify-content:center;color:#fff;border-color:rgba(255,255,255,0.4);">Ask AI Assistant</a>
+        <a href="../membership.html#expert" class="btn btn-gold mt-8" style="width:100%;justify-content:center;">Book Expert Call</a>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛃 ACE Support Hub</h3>
+        <p>Independent guides and AI support for CBP ACE portal users. Not affiliated with or endorsed by U.S. Customs and Border Protection.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="create-account.html">Create Account</a></li>
+          <li><a href="sub-account.html">Sub-Accounts</a></li>
+          <li><a href="ach-refund.html">ACH Refunds</a></li>
+          <li><a href="generate-reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More Guides</h4>
+        <ul>
+          <li><a href="cape-issues.html">CAPE Issues</a></li>
+          <li><a href="cab-file-upload.html">CAB Uploads</a></li>
+          <li><a href="login-issues.html">Login Help</a></li>
+          <li><a href="account-visibility.html">Visibility Fixes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="../index.html#chatbot">AI Assistant</a></li>
+          <li><a href="../membership.html">Membership</a></li>
+          <li><a href="../membership.html#expert">Expert Calls</a></li>
+          <li><a href="https://www.cbp.gov" target="_blank" rel="noopener">CBP Official Site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ACE Support Hub. All rights reserved.</p>
+      <p class="footer-disclaimer">⚠️ Not an official CBP website. ACE Help Desk: 1-800-927-8729.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
